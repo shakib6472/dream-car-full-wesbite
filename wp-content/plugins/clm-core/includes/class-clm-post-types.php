@@ -100,7 +100,7 @@ class CLM_Post_Types {
 				$key,
 				array( self::POST_TYPE ),
 				array(
-					'labels'            => array(
+					'labels'             => array(
 						'name'          => $plural,
 						'singular_name' => $singular,
 						'search_items'  => sprintf( /* translators: %s: taxonomy plural label. */ __( 'Search %s', 'clm-core' ), $plural ),
@@ -111,16 +111,17 @@ class CLM_Post_Types {
 						'new_item_name' => sprintf( /* translators: %s: taxonomy singular label. */ __( 'New %s Name', 'clm-core' ), $singular ),
 						'menu_name'     => $plural,
 					),
-					'public'            => true,
-					'hierarchical'      => false,
-					'show_ui'           => true,
-					'show_admin_column' => in_array( $key, array( 'clm_make', 'clm_model', 'clm_body' ), true ),
-					'show_in_rest'      => true,
-					'query_var'         => $query_var,
-					'rewrite'           => array(
-						'slug'       => 'inventory/' . $query_var,
-						'with_front' => false,
-					),
+					'public'             => true,
+					// Filtering happens through query args on the /inventory/ archive
+					// (?make=Ford), exactly as before. Standalone term archives are off so
+					// their rewrite rules cannot shadow /inventory/{vehicle-slug}/.
+					'publicly_queryable' => false,
+					'rewrite'            => false,
+					'query_var'          => false,
+					'hierarchical'       => false,
+					'show_ui'            => true,
+					'show_admin_column'  => in_array( $key, array( 'clm_make', 'clm_model', 'clm_body' ), true ),
+					'show_in_rest'       => true,
 				)
 			);
 		}
